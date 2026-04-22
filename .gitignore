@@ -1,55 +1,61 @@
-# Prerequisites
-*.d
+#include <stdio.h>
+#include <string.h>
+#define index 200
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+struct student
+{
+    int id;
+    char name[index];
+    float CSE103, MAT101, ENG101;
+    float cgpa;
+};
 
-# Linker output
-*.ilk
-*.map
-*.exp
 
-# Precompiled Headers
-*.gch
-*.pch
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+int main ()
+{
+    struct student s[index];
+    int i, n;
+    int cse, mat, eng;
+    FILE *input, *output;
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+    input = fopen("input.txt", "r");
+    fscanf(input, "%d", &n);
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+    for(i = 0; i < n; i++)
+    {
+        fscanf(input, "%d %s %f %f %f",
+            &s[i].id,
+            s[i].name,
+            &s[i].CSE103,
+            &s[i].MAT101,
+            &s[i].ENG101);
 
-# debug information files
-*.dwo
+        cse = s[i].CSE103 * 4.5;
+        mat = s[i].MAT101 * 3.0;
+        eng = s[i].ENG101 * 3.0;
+        s[i].cgpa = (cse + mat + eng) / (4.5 + 3.0 + 3.0);
+    }
+    
+    
+    fclose(input);
+    output = fopen("output.txt", "w");
+    
+    
+    for (i = 0; i < n; i++)
+    {
+        fprintf(output,
+            "ID: %d\nName: %s\nCSE103: %.2f\nMAT101: %.2f\nENG101: %.2f\nCGPA: %.2f\n\n",
+            s[i].id,
+            s[i].name,
+            s[i].CSE103,
+            s[i].MAT101,
+            s[i].ENG101,
+            s[i].cgpa);
+    }
+    fclose(output);
+
+    return 0;
+}
